@@ -21,4 +21,14 @@ public class Tracker_Test {
 
         assertEquals(1, (int)(trackerNumber.sample()));
     }
+
+    @Test
+    public void TestAltitudeRemovedAndThreeSeparateCellsWorks() {
+        Cell<String> name = ev.map((e -> e.name));
+        Cell<Double> latitude = ev.map(e -> e.latitude);
+        Cell<Double> longitude = ev.map(e -> e.longitude);
+        assertEquals("Tracker1", name.sample());
+        assertEquals((Double)40.0136416, (Double)latitude.sample());
+        assertEquals((Double)116.34576, (Double)longitude.sample());
+    }
 }
