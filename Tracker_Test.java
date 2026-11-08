@@ -1,0 +1,24 @@
+import org.junit.*;
+
+import static org.junit.Assert.assertEquals;
+
+import org.hamcrest.*;
+import swidgets.*;
+import nz.sodium.*;
+
+public class Tracker_Test {
+    CellSink<GpsEvent> ev;
+
+    @Before
+    public void setUp() {
+        GpsEvent tracker1 = new GpsEvent("Tracker1", 40.0136416, 116.34576, 154.2);
+        ev = new CellSink<>(tracker1);
+    }
+
+    @Test 
+    public void TestTrackerNameImplementation() {
+        Cell<Integer> trackerNumber = ev.map((e -> Integer.parseInt(e.name.replace("Tracker", ""))));
+
+        assertEquals(1, (int)(trackerNumber.sample()));
+    }
+}
