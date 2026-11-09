@@ -1,21 +1,86 @@
 {\rtf1\ansi\ansicpg1252\cocoartf2867
 \cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;\red16\green8\blue63;\red255\green255\blue255;\red16\green8\blue63;
-}
-{\*\expandedcolortbl;;\cssrgb\c7843\c5882\c31373;\cssrgb\c100000\c100000\c100000;\cssrgb\c7843\c5882\c31373;
-}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
 \paperw11900\paperh16840\margl1440\margr1440\vieww22180\viewh18420\viewkind0
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
 \f0\fs24 \cf0 1.1 AI version used.\
+Claude Opus 5.5 (model ID claude-opus-5-5), used through the Claude Code command-line tool.\
 1.2 When was used.\
-1.3. How helped with the assignment (\cf2 \cb3 \expnd0\expndtw0\kerning0
-\outl0\strokewidth0 \strokec2 writing support, concept clarification, brainstorming, code generation). Please provide details.\
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
-\cf0 \cb1 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
-2.1 AI version used.\
-2.2 When was used.\
-2.3. How helped with the assignment (\cf4 \cb3 \expnd0\expndtw0\kerning0
-writing support, concept clarification, brainstorming, code generation). Please provide details.\
+8 November 2026.\
+1.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification and brainstorming (understanding the assignment).\
+My prompts: I pasted each section of the assignment specification in turn (task description, process requirements, overview, software requirements, expected GUI output, submission, assessment, testing report, latitude/longitude, additional resources).\
+What the AI did:\
+- Compiled and ran the provided Example.java against the Sodium/Swidgets jars on JDK 11 to confirm the starter project works (10 trackers, one stream each).\
+- Summarised the process requirements (regular commits with learning notes, testing report, AI usage log, video under 100 MB).\
+- Proposed a high-level mapping of each GUI requirement to Sodium primitives (map, hold, snapshot, filter, orElse/merge, accum, MillisecondsTimerSystem/at) and listed ambiguities in the spec for me to clarify (latitude/longitude range fields, the 4-item comma-delimited format, window expiry when no events arrive).\
+- Suggested a testing approach (pure helper methods, StreamSink-driven FRP tests, injectable time source), an outline for testing.pdf, a submission checklist (README.txt, GpsGUI.java, *_Test.java, keep provided files and libraries out of the repo) and how the marking scheme should shape the work.\
+- Explained the flat-Earth conversion from decimal degrees to metres (about 111,320 m per degree, longitude scaled by cos(latitude), altitude feet x 0.3048, 3D Euclidean distance, Math.ceil on the total) with hand-checkable test values.\
+- Mapped textbook (Blackheath & Jones, Functional Reactive Programming) chapters to assignment parts.\
+No assignment code was written.\
 \
-\'85}
+2.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+2.2 When was used.\
+8 November 2026.\
+2.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification (learning Sodium).\
+My prompts: "Explain each primitive", "What are the sodium FRP operations", "Show me a mapping example", "what is CellSink? Why not Cell?".\
+What the AI did:\
+- Explained Stream vs Cell, sinks, map, filter, orElse/merge, gate, once, hold, accum, collect, Cell.map, lift, snapshot, CellLoop/StreamLoop, Transaction, sample and the Operational primitives, listen, switchC/switchS, the time system and the Swidgets classes, using the API in the provided jar.\
+- Listed the 10 textbook primitives (map, merge, hold, snapshot, filter, lift, never, constant, sample, switch) and their Java equivalents.\
+- Code generation (learning demo only, not part of my submission): wrote and ran a small MapExample.java (Celsius to Fahrenheit stream map and a Cell.map greeting) in a temporary folder outside my repository.\
+- Explained why CellSink extends Cell with send(), and why sinks should only be used for inputs and tests, not as mutable variables in the app.\
+\
+3.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+3.2 When was used.\
+9 November 2026.\
+3.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification and practice exercises.\
+My prompts: "Explain how timers work in Sodium", "Generate me exercises to teach me the concepts/building blocks for this assignment".\
+What the AI did:\
+- Read the Sodium timer source and explained sys.time (updated at the start of each transaction) and sys.at (alarm cell, old alarm cancelled when the cell changes), threading, and how to inject a fake TimerSystemImpl for testing.\
+- Code generation (learning demo only, not part of my submission): wrote and ran TimerExample.java (timestamping, one-shot alarm, repeating tick with CellLoop) in a temporary folder outside my repository.\
+- Generated 12 progressive practice exercises (map/filter, mapping to a simpler class, display cells, merging streams, snapshot with a threshold, accum, consecutive differences, CellLoop, timers, auto-reverting value, sliding window, Swidgets GUI, JUnit tests, fake timer) without solutions. I write all exercise code myself.\
+\
+4.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+4.2 When was used.\
+9 November 2026.\
+4.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Code review of my own exercise code.\
+My prompts: I pasted my solutions to Exercise 1 (map/filter pipeline) and Exercise 2 (mapping Reading to SimpleReading and hold).\
+What the AI did:\
+- Compiled and ran my code and reviewed it.\
+- Ex1 feedback: println inside map is a side effect; map should be pure and output belongs in listen; naming and output format; why a Cell has no filter.\
+- Ex2 feedback: remove an unnecessary cast after map; the initial value of hold should not use null/0 (suggested a placeholder constant or Optional); add @Override; change value to double.\
+The AI showed short corrected one-line snippets to illustrate points; I made the changes myself.\
+\
+5.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+5.2 When was used.\
+10 November 2026.\
+5.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Code review of my own exercise code.\
+My prompts: I pasted my solutions to Exercises 3, 4, 5, 6, 8, 9 and 7.\
+What the AI did:\
+- Ex3: pointed out the source was a constant Cell (could not test updates), that values should be formatted with Locale.ROOT to avoid a comma decimal separator breaking CSV output, and to extract formatting into static, testable methods.\
+- Ex4: asked me to test simultaneous sends inside a Transaction to see orElse priority and to try merge with a combiner; explained why List<StreamSink> is not accepted as Iterable<Stream> (generics are invariant) and that Arrays.asList works for GpsService's array.\
+- Ex5: suggested testing the boundary value and a same-transaction threshold change to learn that snapshot reads the value from before the transaction.\
+- Ex6: found an off-by-one in my loop (sending 0 to 5 gives count 6, not 5 as my comment said) and suggested a while-loop or condition-based pruning for time windows plus a named constant.\
+- Ex8: confirmed the CellLoop + snapshot + hold pattern and reminded me I had skipped Exercise 7.\
+- Ex9: ran my code (doorbell timeout fired twice as expected), noted real-time drift and that tests should not rely on Thread.sleep, and flagged wildcard imports and indentation.\
+- Ex7: confirmed both collect and snapshot/hold versions give the same differences and total, asked me to remove a debug println from inside snapshot and unused imports.\
+\
+6.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+6.2 When was used.\
+10 November 2026.\
+6.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Writing support.\
+My prompt: "Write my prompts and details into the ai usage for all my sessions so far using this format".\
+What the AI did: drafted this AI usage log from our conversation history. I reviewed it.\
+}
