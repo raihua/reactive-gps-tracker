@@ -83,4 +83,50 @@ Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
 Writing support.\
 My prompt: "Write my prompts and details into the ai usage for all my sessions so far using this format".\
 What the AI did: drafted this AI usage log from our conversation history. I reviewed it.\
+\
+7.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+7.2 When was used.\
+10 November 2026.\
+7.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification, practice exercises and process support.\
+My prompts: "commit it please", "What is Ex 11 again?", "I need more help understanding what is required of Ex11", "give me the rest of the exercises", "Export all the exercises into a workbook pdf", "as i complete each exercise, tell me when i should apply what i learnt to the assignment", "Map a StreamSink<Reading> into Stream<SimpleReading> (no casts needed), hold it, and print sample() after each send. why hold?", "how to hold it?", "is this the best way to do ex 3" (with my code).\
+What the AI did:\
+- Committed the AI usage log (entries 1-6) to my repository.\
+- Re-explained Exercise 11 (5-minute sliding window: keep timestamped events, prune old ones, sum the rest) and gave the remaining exercises (12a GUI, 12b JUnit tests, 12c fake timer) without solutions.\
+- Code generation (study material only, not part of my submission): generated a PDF workbook of all exercises (Sodium_Exercise_Workbook.pdf) using a Python script outside my repository. The PDF is kept in my git-ignored experiments folder.\
+- Agreed to tell me after each exercise which part of the assignment to apply it to (e.g. Ex1-3 -> tracker displays, Ex4 -> merging streams, Ex5/12a -> range control panel, Ex7 -> distance, Ex6/11 -> 5-minute window, Ex9/10 -> 3-second clear field, Ex12b/12c -> tests).\
+- Explained why hold is needed to turn a stream of events into a cell with a current value, and how to call it.\
+- Ex3 review: pointed out that my version mixed Optional with a NONE placeholder constant and that I should pick one approach.\
+\
+8.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+8.2 When was used.\
+11 November 2026.\
+8.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification and help when stuck (explanations only, no fixed code).\
+My prompts: "Im going to start the assignment now, if i get stuck, explain why it is wrong so i can fix it myself", "How do i write unit tests for this assignment? the issue is i have to use time", "explain how to create a fake timer for unit tests", "I have trouble remembering all this. How do I keep this in my head better?", "Explain" (the generics hint in the workbook), several questions about Stream.orElse (static vs instance method, what "Stream" means in Stream.orElse, whether a is a list or a stream, which side wins), "explain lift and it's use cases", "how to use filter optional", "how to use accum", "how to use collect", "what does hold do", "how to use cellloop", "so hold is recording n + 1 ?", "if we don't use hold, then it won't remember updates?", "does the loop step because theres no more steps", "so the loop is only activated when theres an event in the stream to be used with snapshot in this case", and pasted snippets of my own code (filterOptional with a snapshot, Ex5 with Optional, a Tuple2 filter, Ex7 backwards odometer, Ex9 broken version, Ex10 answer).\
+What the AI did:\
+- Explained how to test time-based FRP code: separate pure helper methods from FRP wiring, drive inputs with StreamSink/CellSink, and inject a fake time source by subclassing TimerSystemImpl (store timers, run due timers in time order, advance the clock in steps so repeating timers are not skipped). The AI checked its explanation with a private test program in a temporary folder; that code was not given to me and is not in my repository.\
+- Gave study tips (a primitive cheat-sheet, writing small experiments, explaining each primitive in my own words in commit messages).\
+- Explained Java generics invariance (why List<StreamSink<T>> is not a List<Stream<T>>), static vs instance orElse (Stream.orElse(list) merges a list; a.orElse(b) merges two streams; the left/earlier stream only wins when events are in the same transaction).\
+- Explained lift, Stream.filterOptional, accum, collect, hold and CellLoop with small generic examples not taken from the assignment.\
+- Explained why my snippets did not compile without fixing them for me: ternary returning Double vs Optional, a stray semicolon, Optional wrapped around inputs instead of the result, a 2-argument lambda on a Tuple2 filter, a raw type and a missing map.\
+- Corrected my belief that statement order inside one transaction changes what snapshot reads (snapshot always sees the value from before the transaction).\
+- Ex7: confirmed that backwards odometer readings should be ignored and the same reading twice gives 0.\
+- CellLoop: had me create a CellLoop outside a transaction and call loop() twice to read the real error messages ("StreamLoop/CellLoop must be used within an explicit transaction", "StreamLoop looped more than once").\
+- Ex9: explained that I had confused the alarm time cell (Cell<Optional<Long>>) with the stream that fires; I fixed it myself.\
+- Ex10: confirmed my answer that the message wins because it is on the left of orElse, and corrected my reason for not needing a CellLoop (the alarm time does not depend on its own output).\
+- Ex11: I chose version 1 (keep the old total when no events arrive). The AI explained that "distance over the last 5 minutes" should fall to 0 when a tracker stops for more than 5 minutes, so version 2 (pruning on a periodic tick as well) matches the spec, and suggested a fake-timer test for it. The decision is mine.\
+\
+9.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+9.2 When was used.\
+12 November 2026.\
+9.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification (testing) and writing support.\
+My prompts: "why would i need to test threshold at all in exercise 5 if its just a cellsink", "add everything new i have prompted to ai usage".\
+What the AI did:\
+- Explained that the tests are not testing CellSink itself but my snapshot logic: changing the threshold catches code that reads it only once, the boundary value checks inclusive vs exclusive, and a same-transaction change shows snapshot reads the old value. Linked this to testing the lat/long range filter (range change and boundary tests).\
+- Drafted entries 7-9 of this AI usage log from our conversation history. I reviewed it.\
 }
