@@ -12,7 +12,6 @@ import org.junit.Test;
 public class LatestTrackerDisplay_Test {
   private TimerSystem<Long> sys = new MillisecondsTimerSystem();
   private StreamSink<GpsEvent> events;
-  private LatestTrackerDisplay display;
 
   private final GpsEvent tracker1 = new GpsEvent("Tracker1", 40.0136416, 116.34576, 154.2);
 
