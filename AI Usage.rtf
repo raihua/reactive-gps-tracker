@@ -129,4 +129,18 @@ My prompts: "why would i need to test threshold at all in exercise 5 if its just
 What the AI did:\
 - Explained that the tests are not testing CellSink itself but my snapshot logic: changing the threshold catches code that reads it only once, the boundary value checks inclusive vs exclusive, and a same-transaction change shows snapshot reads the old value. Linked this to testing the lat/long range filter (range change and boundary tests).\
 - Drafted entries 7-9 of this AI usage log from our conversation history. I reviewed it.\
+\
+10.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+10.2 When was used.\
+12 November 2026.\
+10.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification, code review of my own test helper, and writing support.\
+My prompts: "explain how to make a fake time", "Is this implementation i have alright?" (I pasted my own FakeTimerSystemImpl class), "what if i dont need repeating tick and this is used only for testing", "add new entries to ai usage".\
+What the AI did:\
+- Read the TimerSystemImpl, Timer and TimerSystem source in the Sodium sources jar and explained what a fake implementation needs: a settable clock (now), a list of pending timers, setTimer returning a Timer whose cancel() removes the entry, and runTimersTo running due timers in time order. Explained three traps: not modifying the list while iterating, Sodium only checking timers when a transaction starts (so advancing the clock needs an empty transaction), and setting the start time before constructing TimerSystem. Explained that my GUI logic should receive a TimerSystem<Long> so tests can pass the fake.\
+- Reviewed my FakeTimerSystemImpl: compiled a copy of it in a temporary folder outside my repository with a small check program (repeating 1000 ms alarm) and showed me the output. A single jump from 0 to 4000 fired only the 1000 tick, and stepping fell further behind. Explained why (each advanceTo runs one transaction, so an alarm set by a firing alarm is not seen) and described in words how to fix it (step the clock through each due timer time), without writing the code for me.\
+- Confirmed what was correct in my version (cancel by identity, stable sort keeps same-time order, copying due timers avoids ConcurrentModificationException) and pointed out that the experiments package is git-ignored so the class must move next to GpsGUI.java to be submitted, plus Google-style fixes (private/final fields, long instead of Long).\
+- Explained that a single-jump advanceTo is only safe if no alarm schedules another alarm when it fires; this would apply to the 3-second clear but not to a 5-minute window that re-arms its own alarm. Recommended adding the loop or documenting the limitation; the decision is mine.\
+- Drafted entry 10 of this AI usage log from our conversation history. I reviewed it.\
 }
