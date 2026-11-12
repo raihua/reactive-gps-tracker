@@ -18,7 +18,6 @@ public class LatestTrackerDisplay_Test {
   @Before
   public void setUp() {
     events = new StreamSink<>();
-    display = new LatestTrackerDisplay(events);
   }
 
   @Test
