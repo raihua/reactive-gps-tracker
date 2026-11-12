@@ -1,6 +1,5 @@
 import static org.junit.Assert.assertEquals;
 
-import java.util.Optional;
 import nz.sodium.StreamSink;
 import org.junit.Before;
 import org.junit.Test;
@@ -20,34 +19,34 @@ public class TrackerDisplay_Test {
 
   @Test
   public void emptyBeforeFirstEvent() {
-    assertEquals(Optional.empty(), display.trackerNumber.sample());
-    assertEquals(Optional.empty(), display.latitude.sample());
-    assertEquals(Optional.empty(), display.longitude.sample());
+    assertEquals("-", display.trackerIdText.sample());
+    assertEquals("-", display.latitudeText.sample());
+    assertEquals("-", display.longitudeText.sample());
   }
 
   @Test
   public void parsesTrackerNumber() {
     events.send(tracker1);
-    assertEquals(Optional.of(1), display.trackerNumber.sample());
+    assertEquals("1", display.trackerIdText.sample());
   }
 
   @Test
-  public void showsLatitudeAndLongitude() {
+  public void showsLatitudeAndLongitudeText() {
     events.send(tracker1);
-    assertEquals(Optional.of(40.0136416), display.latitude.sample());
-    assertEquals(Optional.of(116.34576), display.longitude.sample());
+    assertEquals("40.0136416", display.latitudeText.sample());
+    assertEquals("116.34576", display.longitudeText.sample());
   }
 
   @Test
   public void showsLatestEvent() {
     events.send(tracker1);
     events.send(new GpsEvent("Tracker1", 31.0, 117.0, 150.0));
-    assertEquals(Optional.of(31.0), display.latitude.sample());
+    assertEquals("31.0", display.latitudeText.sample());
   }
 
   @Test
   public void parsesTwoDigitTrackerNumber() {
     events.send(new GpsEvent("Tracker19", 0.6, 0.5, 0.0));
-    assertEquals(Optional.of(19), display.trackerNumber.sample());
+    assertEquals("19", display.trackerIdText.sample());
   }
 }
