@@ -2,6 +2,7 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.util.Optional;
 import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import nz.sodium.Cell;
 import nz.sodium.Stream;
@@ -11,7 +12,7 @@ import nz.sodium.time.TimerSystem;
 import swidgets.SLabel;
 
 public class LatestTrackerDisplay {
-  JPanel panel = new JPanel(new GridLayout(1, 1));
+  JPanel panel = new JPanel(new GridLayout(1, 2));
   TimerSystem<Long> sys = new MillisecondsTimerSystem();
   String idleText = "";
   long delayMs = 3000;
@@ -22,11 +23,12 @@ public class LatestTrackerDisplay {
           return withTimeout(events, sys, delayMs, idleText);
         });
 
+    panel.add(new JLabel("CSV text:"));
     panel.add(new SLabel(message));
     panel.setBackground(Color.white);
     panel.setBorder(
         BorderFactory.createCompoundBorder(
-            BorderFactory.createTitledBorder("Latest Tracker Event (CSV)"),
+            BorderFactory.createTitledBorder("Latest Tracker Event"),
             BorderFactory.createEmptyBorder(10, 10, 10, 10)));
   }
 
