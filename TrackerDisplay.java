@@ -1,6 +1,7 @@
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.util.Optional;
+import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import nz.sodium.Cell;
@@ -33,6 +34,11 @@ public class TrackerDisplay {
     panel.add(new SLabel(latitudeText));
     panel.add(new JLabel("Longitude: "));
     panel.add(new SLabel(longitudeText));
+    panel.setBackground(Color.white);
+    panel.setLayout(new GridLayout(3, 2, 8, 8));
+    panel.setBorder(
+        BorderFactory.createCompoundBorder(
+            BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(10, 10, 10, 10)));
     panel.setBackground(Color.white);
   }
 
