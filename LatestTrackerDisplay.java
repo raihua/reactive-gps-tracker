@@ -16,9 +16,10 @@ public class LatestTrackerDisplay {
   TimerSystem<Long> sys = new MillisecondsTimerSystem();
   String idleText = "";
   long delayMs = 3000;
+  Cell<String> message = new Cell<String>("");
 
   LatestTrackerDisplay(Stream<GpsEvent> events) {
-    Cell<String> message =
+    message =
         Transaction.run(() -> {
           return withTimeout(events, sys, delayMs, idleText);
         });
