@@ -143,4 +143,23 @@ What the AI did:\
 - Confirmed what was correct in my version (cancel by identity, stable sort keeps same-time order, copying due timers avoids ConcurrentModificationException) and pointed out that the experiments package is git-ignored so the class must move next to GpsGUI.java to be submitted, plus Google-style fixes (private/final fields, long instead of Long).\
 - Explained that a single-jump advanceTo is only safe if no alarm schedules another alarm when it fires; this would apply to the 3-second clear but not to a 5-minute window that re-arms its own alarm. Recommended adding the loop or documenting the limitation; the decision is mine.\
 - Drafted entry 10 of this AI usage log from our conversation history. I reviewed it.\
+\
+11.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+11.2 When was used.\
+12 November 2026.\
+11.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification (Swing layout, Swidgets, code structure and naming) and writing support.\
+My prompts: "for adding components to jframe, can i make a class that contains many componentns then add that component", "if i put classes in a file with its own public class, what is the convention? do i make a class nested? or put it separately", "explain the jpanel grid", "explain gridbaglayout", "what is a stream and what could i name it, i want to avoid hungarian case", "whats swidgets", "Do i need JLabels", "what is grid layouts gap vars", "is there a property for margin", "is there padding", "is there a way to add it to jframe", "how to create same border as titled border without the title? i like the color", "how to make my jpanel compact?", "short way to say nothing in last 3 seconds?", "what if i want it to take up 1,5 row cols but it uses only 1,2", "how would i set the width and height?", "what if i want it to take up 1,5 spaces for example", "do i use setBounds", "can you please show me an example", "how about aligning text in a jpanel?", "Please update my ai usage again".\
+What the AI did:\
+- Explained grouping components into JPanel classes (extending JPanel vs a class that builds a panel), passing streams/cells in through the constructor so panels can be tested, and keeping FRP logic separate from layout.\
+- Explained the Google Java Style rule of one top-level class per file, and when to use a separate file vs a static nested class.\
+- Explained GridLayout (rows/cols, 0 = as many as needed, fill order, equal cell sizes, hgap/vgap), GridBagLayout (GridBagConstraints fields, weights vs fill, the reused-constraints trap, spanning with gridwidth, why a span can look shorter than expected), how to approximate a 1.5-column span by doubling the grid, setPreferredSize vs setSize, why to avoid setBounds and null layouts, making panels compact (pack, wrapper panels, anchors and glue), and text alignment (setHorizontalAlignment vs layout alignment).\
+- Explained margins and padding in Swing using empty and compound borders, setMargin and insets, and how to add padding to a JFrame through its content pane.\
+- Ran a small check program in a temporary folder outside my repository to find the border used by titled borders under the Metal look and feel (a 1 px light-blue LineBorder, UIManager key "TitledBorder.border") and its insets, so I could reuse it without a title.\
+- Read the Swidgets source in the provided jar and explained SLabel, STextField, STextArea, SButton, SComboBox and SDateField, that SLabel/STextField update via SwingUtilities.invokeLater (so tests should check Cells rather than label text), and when to use JLabel (fixed text) vs SLabel (changing text).\
+- Explained Stream vs Cell and suggested descriptive names without Hungarian prefixes (plural nouns for streams, state nouns for cells, units in names).\
+- Suggested short text for the cleared 3-second field (an empty string matches the spec's "cleared").\
+- Code generation (learning demo only, not part of my submission): wrote and compiled RecipeForm.java, a small unrelated recipe form showing a GridBagConstraints helper, spanning, a 1.5-column span, a fixed-size label, padding and pack(), in a temporary folder outside my repository. I will write my own GUI layout code.\
+- Drafted entry 11 of this AI usage log from our conversation history. I reviewed it.\
 }
