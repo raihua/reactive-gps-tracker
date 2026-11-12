@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.GridLayout;
 import javax.swing.BorderFactory;
 import javax.swing.JFrame;
@@ -9,10 +10,15 @@ public class GpsGUI {
   public static void main(String[] args) {
     JFrame frame = new JFrame("GpsGUI");
     frame.setLayout(new GridLayout(2, 5));
+    frame.getContentPane().setBackground(Color.white);
 
     JPanel trackersFrame = new JPanel();
-    trackersFrame.setLayout(new GridLayout(5, 2, 8, 8));
-    trackersFrame.setBorder(BorderFactory.createTitledBorder("Trackers"));
+    trackersFrame.setLayout(new GridLayout(5, 2, 16, 16));
+    trackersFrame.setBorder(
+        BorderFactory.createCompoundBorder(
+            BorderFactory.createTitledBorder("Trackers"),
+            BorderFactory.createEmptyBorder(10, 10, 10, 10)));
+    trackersFrame.setBackground(Color.white);
     frame.add(trackersFrame);
 
     Transaction.runVoid(() -> {

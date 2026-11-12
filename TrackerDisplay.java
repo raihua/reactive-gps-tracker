@@ -1,3 +1,4 @@
+import java.awt.Color;
 import java.awt.GridLayout;
 import java.util.Optional;
 import javax.swing.JLabel;
@@ -32,6 +33,7 @@ public class TrackerDisplay {
     panel.add(new SLabel(latitudeText));
     panel.add(new JLabel("Longitude: "));
     panel.add(new SLabel(longitudeText));
+    panel.setBackground(Color.white);
   }
 
   public JPanel getPanel() {
