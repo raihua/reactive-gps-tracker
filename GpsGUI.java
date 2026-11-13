@@ -1,12 +1,8 @@
 import java.awt.Color;
 import java.awt.GridLayout;
 import javax.swing.JFrame;
-import nz.sodium.Cell;
 import nz.sodium.Stream;
 import nz.sodium.Transaction;
-import nz.sodium.Unit;
-import swidgets.SButton;
-import swidgets.STextField;
 
 public class GpsGUI {
   public static void main(String[] args) {
@@ -31,18 +27,6 @@ public class GpsGUI {
     });
 
     // Part 2
-    STextField minLatitudeField = new STextField("");
-    Cell<String> minLatitudeText = minLatitudeField.text;
-    STextField maxLatitudeField = new STextField("");
-    Cell<String> maxLatitudeText = maxLatitudeField.text;
-
-    STextField minLongitudeField = new STextField("");
-    Cell<String> minLongitudeText = minLongitudeField.text;
-    STextField maxLongitudeField = new STextField("");
-    Cell<String> maxLongitudeText = maxLongitudeField.text;
-
-    SButton setButton = new SButton("Set");
-    Stream<Unit> setClicks = setButton.sClicked;
 
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.pack();
