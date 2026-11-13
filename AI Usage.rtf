@@ -183,4 +183,31 @@ What the AI did:\
 - Generated a second set of 10 practice exercises (P1-P10) using an unrelated delivery-drone domain, with tasks, tests to write and which requirement each applies to, without solutions.\
 - Code generation (study material only, not part of my submission): generated Sodium_Practice_Set_2.pdf from those exercises using a Python script outside my repository; the PDF is in my git-ignored experiments folder.\
 - Drafted entry 12 of this AI usage log from our conversation history. I reviewed it.\
+\
+13.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+13.2 When was used.\
+13 November 2026.\
+13.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Planning, spec clarification and concept clarification.\
+My prompts: "how long should this take", "Saturday 11:59pm", "based on this ... how can i do it with only 1 of each field? i think i should at least have a min max for each" (control panel wording), "explain signed degrees in" (the spec's Latitude and Longitude section).\
+What the AI did:\
+- Estimated time for the practice set (about 7-10 hours) and, given my deadline, advised skipping it and gave a time plan for the remaining work (commit the AI log, fix the fake timer, control panel and range, combined display, distance, layout and style pass, testing.pdf, video, README.txt, push and add the collaborator), prioritising the large deductions for commits, testing and the AI log.\
+- Gave three interpretations of a control panel with one latitude field and one longitude field (one field holding "min,max", four fields, or a centre value with a tolerance) with pros and cons, recommended the first as the literal match, and listed the decisions and tests it needs. The choice is mine.\
+- Explained converting decimal degrees to metres (about 111,320 m per degree of latitude, longitude scaled by cos(latitude) in radians), altitude in feet times 0.3048, with hand-checkable values for Adelaide, and common mistakes to test for.\
+\
+14.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+14.2 When was used.\
+14 November 2026.\
+14.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification, code review of my own GUI classes (explanations only; I made the changes), and writing support.\
+My prompts: "tell me the key principles of FRP", "Is thread.sleep sufficient for testing", "since STextFields return only Strings, I believe I must parse the string to double ...", "should this be in 1 class or 1 method?", "how to get from each stage? is storing it in a cell then transforming the cell bad? ...", "So i should just make helpers, leave cells and streams to sodium ...", "is it ok if my helpers return Optionals? ...", "can i chain map", "i don't think i should chain maps though ...", "help me understand this better hold", "help me understand names that just repeat an operation", "is there a better way to initialise this variable" (my TimerSystem field), "is this the best way to init frames and components" (my GpsGUI), "what about the way i designed this frame.add(new TrackerPanel(streams).getPanel());", "tell me about invoke later and transaction runvoid etc. ...", "do i need an invokeLater as well [in my panels]?", "why do i need invoke later", naming questions (trackerPanel/getPanel, TrackersView or TrackersTable, getJPanel, gpsEvents, getTrackerId), several versions of my TrackerTable and GpsGUI pasted for style review, "is this a good doc comment", "is this correct for google java doc" (constants), a Checkstyle warning about ROWS, "so package private is only for classes in same package", "explain the grid layout issue", my TrackerDisplay and SimpleGpsEvent classes for review, "explain the from method, is it just a constructor", "i don't actually need a number right?" (tracker number), "how do rows and cols work again", "when i uncomment latest tracker display, my layout breaks", my LatestTrackerDisplay pasted with "this occupies center but stretches so much, what ways can i fix this", "add ai usage".\
+What the AI did:\
+- Explained key FRP principles (streams vs cells, pure lambdas, side effects only at the edges, immutability, transactions, composing primitives, state only through FRP primitives, time as an input, testability) and why Thread.sleep is a weak way to test timing compared with the fake timer.\
+- Explained a three-stage design for the Set button (parse text, validate into a Range, accept with filterOptional and hold), where each stage belongs (Range vs the control panel class), why the click pipeline should be a stream until a final hold, keeping logic in pure helpers that use plain types and return Optional, chaining with flatMap, chaining map vs named variables, hold, and naming by content rather than by operation.\
+- Explained Swing threading (invokeLater once in main, why Swing needs the event dispatch thread, why panels do not need their own) and Sodium transactions (runVoid once in main, in tests only where needed), and why to create one TimerSystem in main and pass it in.\
+- Reviewed my GpsGUI, TrackerTable, TrackerDisplay, SimpleGpsEvent and LatestTrackerDisplay classes and explained issues without rewriting them, including: the Java 16 {@return} Javadoc tag not being valid in Java 11; private final fields; static final constants and a Checkstyle warning; package-private visibility; Javadoc wording; that altitude must be removed with a Sodium map to a simplified type (my TrackerDisplay held the full GpsEvent); a wrong template class comment; a factory method that must be static to be used as a method reference; Integer.parseInt throwing inside a lambda; GridLayout giving every section the same size; that adding two components to a BorderLayout without a region puts both in CENTER so the second replaces the first; that BorderLayout's constructor arguments are gaps, not rows and columns; and that CENTER stretches, with options to fix the stretching.\
+- Read my GpsGUI.java and LatestTrackerDisplay.java files and the provided GpsService.java to diagnose the layout problem and check when GPS playback starts.\
+- Drafted entries 13 and 14 of this AI usage log from our conversation history. I reviewed it.\
 }
