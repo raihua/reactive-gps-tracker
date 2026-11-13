@@ -8,14 +8,14 @@ import nz.sodium.time.MillisecondsTimerSystem;
 import nz.sodium.time.TimerSystem;
 
 public class GpsGUI {
-  private static final int COLUMNS = 2;
-  private static final int ROWS = 2;
+  private static final int VGAP = 3;
+  private static final int HGAP = 3;
   private static final String WINDOW_TITLE = "GpsGUI";
 
   public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> {
       JFrame frame = new JFrame(WINDOW_TITLE);
-      frame.setLayout(new BorderLayout(ROWS, COLUMNS));
+      frame.setLayout(new BorderLayout(HGAP, VGAP));
 
       TimerSystem<Long> timerSystem = new MillisecondsTimerSystem();
 
@@ -24,10 +24,11 @@ public class GpsGUI {
         List<Stream<GpsEvent>> trackerEvents = List.of(gpsService.getEventStreams());
 
         TrackerTable trackerTable = new TrackerTable(trackerEvents);
-        frame.add(trackerTable.getPanel());
+        frame.add(trackerTable.getPanel(), BorderLayout.NORTH);
 
-        // LatestTrackerDisplay latestTrackerDisplay = new LatestTrackerDisplay(trackerEvents);
-        // frame.add(latestTrackerDisplay.getPanel());
+        LatestTrackerDisplay latestTrackerDisplay =
+            new LatestTrackerDisplay(trackerEvents, timerSystem);
+        frame.add(latestTrackerDisplay.getPanel(), BorderLayout.CENTER);
 
         // Part 2
       });
