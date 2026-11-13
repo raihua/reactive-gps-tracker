@@ -32,10 +32,11 @@ public class FilterRangeTrackerDisplay {
    * @return the parsed double value, or Optional.empty() if the text is not numeric
    */
   public static Optional<Double> parseText(String value) {
-    String trimmed = value.trim();
-    if (trimmed.matches("-?\\d+(\\.\\d+)?")) {
-      return Optional.of(Double.parseDouble(trimmed));
+    try {
+      Double result = Double.parseDouble(value);
+      return Double.isFinite(result) ? Optional.of(result) : Optional.empty();
+    } catch (NumberFormatException ex) {
+      return Optional.empty();
     }
-    return Optional.empty();
   }
 }
