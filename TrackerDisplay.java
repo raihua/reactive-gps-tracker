@@ -1,6 +1,4 @@
-import java.awt.Color;
 import java.awt.GridLayout;
-import java.util.Optional;
 import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -8,42 +6,49 @@ import nz.sodium.Cell;
 import nz.sodium.Stream;
 import swidgets.SLabel;
 
-/** Represents a user profile within the application. */
+/** A Swing panel that shows the most recent position reported by a single GPS tracker. */
 public class TrackerDisplay {
-  JPanel panel = new JPanel(new GridLayout(3, 1));
-  Cell<Optional<GpsEvent>> latest;
-  Cell<String> trackerIdText;
-  Cell<String> latitudeText;
-  Cell<String> longitudeText;
+  private static final int ROWS = 3;
+  private static final int COLUMNS = 2;
+  private static final int GAP = 8;
+  private static final int PADDING = 10;
+  private static final String NO_DATA = "";
+
+  private final JPanel panel = new JPanel(new GridLayout(ROWS, COLUMNS, GAP, GAP));
+  private final Cell<String> trackerNumberText;
+  private final Cell<String> latitudeText;
+  private final Cell<String> longitudeText;
 
   /**
-   * Creates a display for the supplied GPS event stream.
+   * Creates a display that shows the latest values from the given tracker's event stream.
    *
-   * @param events stream of GPS events to display
+   * <p>Must be called inside a Sodium transaction
+   *
+   * @param events stream of GPS events from a single tracker
    */
-  TrackerDisplay(Stream<GpsEvent> events) {
-    latest = events.map(Optional::of).hold(Optional.empty());
-    trackerIdText = latest.map(o -> o.map(l -> l.name.replace("Tracker", "")).orElse("-"));
-    latitudeText = latest.map(o -> o.map(l -> String.valueOf(l.latitude)).orElse("-"));
-    longitudeText = latest.map(o -> o.map(l -> String.valueOf(l.longitude)).orElse("-"));
+  TrackerDisplay(Stream<SimpleGpsEvent> events) {
+    trackerNumberText = events.map(e -> String.valueOf(e.trackerNumber)).hold(NO_DATA);
+    latitudeText = events.map(e -> String.valueOf(e.latitude)).hold(NO_DATA);
+    longitudeText = events.map(e -> String.valueOf(e.longitude)).hold(NO_DATA);
 
-    // Panel components
     panel.add(new JLabel("Tracker ID: "));
-    panel.add(new SLabel(trackerIdText));
+    panel.add(new SLabel(trackerNumberText));
     panel.add(new JLabel("Latitude: "));
     panel.add(new SLabel(latitudeText));
     panel.add(new JLabel("Longitude: "));
     panel.add(new SLabel(longitudeText));
 
-    // Panel properties
-    panel.setBackground(Color.white);
-    panel.setLayout(new GridLayout(3, 2, 8, 8));
     panel.setBorder(
         BorderFactory.createCompoundBorder(
-            BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(10, 10, 10, 10)));
+            BorderFactory.createTitledBorder(NO_DATA),
+            BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING)));
   }
 
-  /** Returns Tracker Display JPanel */
+  /**
+   * Returns the Swing panel containing this tracker's labels, ready to add to a parent container.
+   *
+   * @return the panel for this tracker display
+   */
   public JPanel getPanel() {
     return panel;
   }
