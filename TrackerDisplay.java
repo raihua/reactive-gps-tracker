@@ -15,9 +15,9 @@ public class TrackerDisplay {
   private static final String NO_DATA = "";
 
   private final JPanel panel = new JPanel(new GridLayout(ROWS, COLUMNS, GAP, GAP));
-  private final Cell<String> trackerNumberText;
-  private final Cell<String> latitudeText;
-  private final Cell<String> longitudeText;
+  public final Cell<String> trackerNumberText;
+  public final Cell<String> latitudeText;
+  public final Cell<String> longitudeText;
 
   /**
    * Creates a display that shows the latest values from the given tracker's event stream.
