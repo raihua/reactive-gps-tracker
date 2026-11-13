@@ -11,7 +11,9 @@ class TrackerTable {
   private final JPanel panel = new JPanel(new GridLayout(ROWS, COLUMNS));
 
   /**
-   * Builds tracker displays for all streams. This must be built inside a Sodium transaction.
+   * Builds tracker displays for all streams.
+   *
+   * <p>Must be called inside a Sodium transaction
    *
    * @param trackerEvents list of GpsService's event streams
    */
@@ -19,7 +21,8 @@ class TrackerTable {
     panel.setBorder(BorderFactory.createTitledBorder("All Trackers"));
 
     for (Stream<GpsEvent> events : trackerEvents) {
-      panel.add(new TrackerDisplay(events).getPanel());
+      Stream<SimpleGpsEvent> simpleEvents = events.map(SimpleGpsEvent::from);
+      panel.add(new TrackerDisplay(simpleEvents).getPanel());
     }
   }
 
