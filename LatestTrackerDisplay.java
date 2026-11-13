@@ -28,8 +28,11 @@ public class LatestTrackerDisplay {
           return withTimeout(combinedEventStreams, sys, delayMs, idleText);
         });
 
+    // Panel components
     panel.add(new JLabel("CSV text:"));
     panel.add(new SLabel(message));
+
+    // Panel properties
     panel.setBackground(Color.white);
     panel.setBorder(
         BorderFactory.createCompoundBorder(
@@ -48,6 +51,7 @@ public class LatestTrackerDisplay {
    */
   static Cell<String> withTimeout(
       Stream<GpsEvent> events, TimerSystem<Long> sys, long delayMs, String idleText) {
+
     Cell<Optional<Long>> alarm =
         events.snapshot(sys.time, (m, t) -> Optional.of(t + delayMs)).hold(Optional.empty());
 

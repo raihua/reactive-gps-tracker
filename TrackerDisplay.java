@@ -11,7 +11,6 @@ import swidgets.SLabel;
 /** Represents a user profile within the application. */
 public class TrackerDisplay {
   JPanel panel = new JPanel(new GridLayout(3, 1));
-
   Cell<Optional<GpsEvent>> latest;
   Cell<String> trackerIdText;
   Cell<String> latitudeText;
@@ -28,20 +27,23 @@ public class TrackerDisplay {
     latitudeText = latest.map(o -> o.map(l -> String.valueOf(l.latitude)).orElse("-"));
     longitudeText = latest.map(o -> o.map(l -> String.valueOf(l.longitude)).orElse("-"));
 
+    // Panel components
     panel.add(new JLabel("Tracker ID: "));
     panel.add(new SLabel(trackerIdText));
     panel.add(new JLabel("Latitude: "));
     panel.add(new SLabel(latitudeText));
     panel.add(new JLabel("Longitude: "));
     panel.add(new SLabel(longitudeText));
+
+    // Panel properties
     panel.setBackground(Color.white);
     panel.setLayout(new GridLayout(3, 2, 8, 8));
     panel.setBorder(
         BorderFactory.createCompoundBorder(
             BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(10, 10, 10, 10)));
-    panel.setBackground(Color.white);
   }
 
+  /** Returns Tracker Display JPanel */
   public JPanel getPanel() {
     return panel;
   }

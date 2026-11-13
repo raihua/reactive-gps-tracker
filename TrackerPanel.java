@@ -15,6 +15,7 @@ public class TrackerPanel {
    * @param streams the GpsService's event streams from GpsService.getEventStreams()
    */
   TrackerPanel(Stream<GpsEvent>[] streams) {
+    // Panel properties
     panel.setBackground(Color.white);
     panel.setBorder(BorderFactory.createTitledBorder("All Trackers"));
 
