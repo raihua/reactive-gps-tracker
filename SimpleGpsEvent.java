@@ -51,6 +51,6 @@ public class SimpleGpsEvent {
    */
   @Override
   public String toString() {
-    return "Tracker" + trackerNumber + " | lat:" + latitude + " lon:" + longitude;
+    return "Tracker: " + trackerNumber + " | lat: " + latitude + " lon: " + longitude;
   }
 }
