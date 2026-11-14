@@ -28,6 +28,7 @@ public class FilterRangeTrackerDisplay {
     // Sections are stacked top to bottom
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
+    // ========================
     STextField minLatitudeField = new STextField(NO_DATA);
     STextField maxLatitudeField = new STextField(NO_DATA);
     STextField minLongitudeField = new STextField(NO_DATA);
