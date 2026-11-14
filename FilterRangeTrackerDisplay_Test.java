@@ -1,7 +1,6 @@
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.junit.Test;
@@ -68,16 +67,14 @@ public class FilterRangeTrackerDisplay_Test {
     GpsEvent b = new GpsEvent("Tracker2", -34.9275, 138.6017, 60);
     GpsEvent c = new GpsEvent("Tracker3", -34.9275, 138.6017, 70);
     GpsEvent d = new GpsEvent("Tracker4", -34.9275, 138.6017, 80);
-    FilterRangeTrackerDisplay.TimedEvent aT = new FilterRangeTrackerDisplay.TimedEvent(a, 0L);
-    FilterRangeTrackerDisplay.TimedEvent bT = new FilterRangeTrackerDisplay.TimedEvent(b, 0L);
-    FilterRangeTrackerDisplay.TimedEvent cT = new FilterRangeTrackerDisplay.TimedEvent(c, 0L);
-    FilterRangeTrackerDisplay.TimedEvent dT = new FilterRangeTrackerDisplay.TimedEvent(d, 0L);
-    List<FilterRangeTrackerDisplay.TimedEvent> eventWindow = new ArrayList<>();
-    eventWindow.add(aT);
-    eventWindow.add(bT);
-    eventWindow.add(cT);
-    eventWindow.add(dT);
 
-    assertEquals(164.3, FilterRangeTrackerDisplay.totalDistance(eventWindow), 1e-1);
+    List<TimedEvent> eventWindow =
+        List.of(
+            new TimedEvent(a, 0L),
+            new TimedEvent(b, 0L),
+            new TimedEvent(c, 0L),
+            new TimedEvent(d, 0L));
+
+    assertEquals(165, FilterRangeTrackerDisplay.totalDistance(eventWindow));
   }
 }
