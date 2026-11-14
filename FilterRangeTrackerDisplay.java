@@ -93,7 +93,7 @@ public class FilterRangeTrackerDisplay {
     JPanel trackerGrid = new JPanel(new GridLayout(0, 5, GAP, GAP));
     // Combine GpsEvent input streams
     for (Stream<GpsEvent> s : events) {
-      // Convent events to altitude metres
+      // Convert events to altitude metres
       Stream<GpsEvent> convertedEvents =
           s.map(e -> new GpsEvent(e.name, e.latitude, e.longitude, e.altitude * 0.3048));
 
