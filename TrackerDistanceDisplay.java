@@ -33,7 +33,7 @@ public class TrackerDistanceDisplay {
     altitudeText =
         timedEvents.map(te -> te.event).map(e -> String.valueOf(e.altitude)).hold(NO_DATA);
 
-    panel.add(new JLabel("Tracker ID: "));
+    panel.add(new JLabel("Tracker Number: "));
     panel.add(new SLabel(trackerNumberText));
     panel.add(new JLabel("Latitude: "));
     panel.add(new SLabel(latitudeText));
@@ -41,6 +41,8 @@ public class TrackerDistanceDisplay {
     panel.add(new SLabel(longitudeText));
     panel.add(new JLabel("Altitude: "));
     panel.add(new SLabel(altitudeText));
+    panel.add(new JLabel("Total Distance"));
+    panel.add(new SLabel(distance));
 
     panel.setBorder(
         BorderFactory.createCompoundBorder(
