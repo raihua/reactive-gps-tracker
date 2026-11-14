@@ -8,6 +8,7 @@ public class Range {
   private final double minLongitude;
   private final double maxLongitude;
 
+  /** Use {@code makeRange} instead to intantiate */
   private Range(double minLat, double maxLat, double minLong, double maxLong) {
     minLatitude = minLat;
     maxLatitude = maxLat;
@@ -22,13 +23,14 @@ public class Range {
         && longitude <= maxLongitude;
   }
 
-  static Optional<Range> makeRange(double minLat, double maxLat, double minLong, double maxLong) {
+  public static Optional<Range> makeRange(
+      double minLat, double maxLat, double minLong, double maxLong) {
     boolean isValid = isValid(minLat, maxLat, minLong, maxLong);
 
     return isValid ? Optional.of(new Range(minLat, maxLat, minLong, maxLong)) : Optional.empty();
   }
 
-  static boolean isValid(double minLat, double maxLat, double minLong, double maxLong) {
+  public static boolean isValid(double minLat, double maxLat, double minLong, double maxLong) {
     boolean valid =
         minLat <= maxLat
             && minLong <= maxLong
