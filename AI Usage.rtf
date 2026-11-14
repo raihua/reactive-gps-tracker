@@ -210,4 +210,21 @@ What the AI did:\
 - Reviewed my GpsGUI, TrackerTable, TrackerDisplay, SimpleGpsEvent and LatestTrackerDisplay classes and explained issues without rewriting them, including: the Java 16 {@return} Javadoc tag not being valid in Java 11; private final fields; static final constants and a Checkstyle warning; package-private visibility; Javadoc wording; that altitude must be removed with a Sodium map to a simplified type (my TrackerDisplay held the full GpsEvent); a wrong template class comment; a factory method that must be static to be used as a method reference; Integer.parseInt throwing inside a lambda; GridLayout giving every section the same size; that adding two components to a BorderLayout without a region puts both in CENTER so the second replaces the first; that BorderLayout's constructor arguments are gaps, not rows and columns; and that CENTER stretches, with options to fix the stretching.\
 - Read my GpsGUI.java and LatestTrackerDisplay.java files and the provided GpsService.java to diagnose the layout problem and check when GPS playback starts.\
 - Drafted entries 13 and 14 of this AI usage log from our conversation history. I reviewed it.\
+\
+15.1 AI version used.\
+Claude Opus 5.5 (claude-opus-5-5), Claude Code.\
+15.2 When was used.\
+14 November 2026.\
+15.3. How helped with the assignment (writing support, concept clarification, brainstorming, code generation). Please provide details.\
+Concept clarification about testing and Swing, and code review of my own control panel and Range classes (explanations only; I made the changes).\
+My prompts (paraphrased where not quoted): whether to test constructors, what the delta in assertEquals is for, how to test that a variable (altitude) does not exist, whether my makeRange method is useless, my FilterRangeTrackerDisplay pasted for a layout review, how to show a JPanel alert or message when the button is clicked, how to make a field required or show a red border, "For a gridlayout, can i put an empty panel to take up space", "when should i make methods final", my Range constructor and contains method pasted with "i think there is a problem if this is accessed before its instantiated", "update ai usage".\
+What the AI did:\
+- Explained testing behaviour rather than constructors, choosing a delta for floating-point assertEquals (tiny for exact maths, larger for hand-calculated distances, exact comparison after Math.ceil), and testing altitude removal by showing two events that differ only in altitude are equal after mapping, with reflection as an optional extra check.\
+- Explained that makeRange is useful if it validates and returns an Optional rather than duplicating the constructor.\
+- Reviewed the layout of my FilterRangeTrackerDisplay (GridLayout with too few components giving one column, a static panel and timer system, and a restriction label built from the previous range value) and explained GridBagLayout for forms, without rewriting my code.\
+- Explained using a status label instead of a JOptionPane dialog, disabling the Set button with a Swidgets enabled cell derived from field validity, a hint label from the same validity, and an optional red border as a side effect.\
+- Explained empty filler panels in GridLayout (fill order, one instance per gap, one dimension set to 0) and when GridBagLayout is better.\
+- Explained when to make methods or classes final (classes not designed for inheritance, value classes like Range, methods called from constructors) and when it is redundant (private, static, or in a final class).\
+- Explained that an instance method like contains cannot run before its object is constructed, and the related real risks (static initialisation order of constants and a WORLD constant, null or unset range references), plus Javadoc fixes and a NaN edge case to test.\
+- Drafted entry 15 of this AI usage log from our conversation history. I reviewed it.\
 }
