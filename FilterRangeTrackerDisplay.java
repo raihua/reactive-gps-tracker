@@ -46,7 +46,7 @@ public class FilterRangeTrackerDisplay {
     fields.add(PanelHelper.labelled("Min Long:", minLongitudeField));
     fields.add(PanelHelper.labelled("Max Long:", maxLongitudeField));
 
-    JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+    JPanel buttonRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 0, 0));
     buttonRow.add(setButton);
 
     JPanel rangeFilter = new JPanel(new BorderLayout(GAP, GAP));
