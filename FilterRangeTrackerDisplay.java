@@ -142,6 +142,19 @@ public class FilterRangeTrackerDisplay {
     return distMetres;
   }
 
+  static double totalDistance(List<TimedEvent> window) {
+    double distance = 0;
+
+    for (int i = 1; i < window.size(); i++) {
+      GpsEvent a = window.get(i - 1).event;
+      GpsEvent b = window.get(i).event;
+
+      distance += distanceMetres(a, b);
+    }
+
+    return distance;
+  }
+
   /**
    * Parses a numeric text value and returns a double.
    *
