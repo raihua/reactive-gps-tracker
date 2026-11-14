@@ -6,12 +6,14 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+/** Helper methods for building consistently styled, reusable Swing panels. */
 public class PanelHelper {
   // Space between a sections border and its contents in px.
   private static final int PADDING = 10;
   // Space between a component and its label.
   private static final int GAP = 8;
 
+  // Prevent instatiation, use static methods instead.
   private PanelHelper() {}
 
   /**
