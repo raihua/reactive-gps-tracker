@@ -7,8 +7,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class PanelHelper {
+  // Space between a sections border and its contents in px.
   private static final int PADDING = 10;
+  // Space between a component and its label.
   private static final int GAP = 8;
+
+  private PanelHelper() {}
 
   /**
    * Puts a label on the left of a component, with the component filling the remaining width.
