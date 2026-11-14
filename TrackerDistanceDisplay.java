@@ -1,13 +1,13 @@
 import java.awt.GridLayout;
 import javax.swing.BorderFactory;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JSeparator;
 import nz.sodium.Cell;
 import nz.sodium.Stream;
 import swidgets.SLabel;
 
 public class TrackerDistanceDisplay {
-  private static final int ROWS = 4;
+  private static final int ROWS = 5;
   private static final int COLUMNS = 2;
   private static final int GAP = 8;
   private static final int PADDING = 10;
@@ -20,30 +20,21 @@ public class TrackerDistanceDisplay {
   public final Cell<String> altitudeText;
 
   TrackerDistanceDisplay(Stream<TimedEvent> timedEvents, Cell<String> distance) {
+    Stream<GpsEvent> events = timedEvents.map(te -> te.event);
+
     trackerNumberText =
-        timedEvents
-            .map(te -> te.event)
-            .map(e -> SimpleGpsEvent.from(e))
-            .map(i -> String.valueOf(i.trackerNumber))
-            .hold(NO_DATA);
-    latitudeText =
-        timedEvents.map(te -> te.event).map(e -> String.valueOf(e.latitude)).hold(NO_DATA);
-    longitudeText =
-        timedEvents.map(te -> te.event).map(e -> String.valueOf(e.longitude)).hold(NO_DATA);
-    altitudeText =
-        timedEvents.map(te -> te.event).map(e -> String.valueOf(e.altitude)).hold(NO_DATA);
+        events.map(e -> String.valueOf(SimpleGpsEvent.trackerNumberFrom(e.name))).hold(NO_DATA);
+    latitudeText = events.map(e -> String.valueOf(e.latitude)).hold(NO_DATA);
+    longitudeText = events.map(e -> String.valueOf(e.longitude)).hold(NO_DATA);
+    altitudeText = events.map(e -> String.format("%.1f", e.altitude)).hold(NO_DATA);
 
-    panel.add(new JLabel("Tracker Number: "));
-    panel.add(new SLabel(trackerNumberText));
-    panel.add(new JLabel("Latitude: "));
-    panel.add(new SLabel(latitudeText));
-    panel.add(new JLabel("Longitude: "));
-    panel.add(new SLabel(longitudeText));
-    panel.add(new JLabel("Altitude: "));
-    panel.add(new SLabel(altitudeText));
-    panel.add(new JLabel("Total Distance"));
-    panel.add(new SLabel(distance));
+    panel.add(PanelHelper.labelled("Lat:", new SLabel(latitudeText)));
+    panel.add(PanelHelper.labelled("Long:", new SLabel(longitudeText)));
+    panel.add(PanelHelper.labelled("Alt (m):", new SLabel(altitudeText)));
+    panel.add(new JSeparator());
 
+    SLabel distanceLabel = new SLabel(distance.map(d -> d + " m"));
+    panel.add(PanelHelper.labelled("Distance:", distanceLabel));
     panel.setBorder(
         BorderFactory.createCompoundBorder(
             BorderFactory.createTitledBorder(NO_DATA),
