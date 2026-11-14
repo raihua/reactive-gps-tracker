@@ -8,7 +8,7 @@ public class Range {
   private final double minLongitude;
   private final double maxLongitude;
 
-  Range(double minLat, double maxLat, double minLong, double maxLong) {
+  private Range(double minLat, double maxLat, double minLong, double maxLong) {
     minLatitude = minLat;
     maxLatitude = maxLat;
     minLongitude = minLong;
