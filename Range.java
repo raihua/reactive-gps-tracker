@@ -1,3 +1,5 @@
+import java.util.Optional;
+
 public class Range {
   public static final Range WORLD = new Range(-90, 90, -180, 180);
 
@@ -18,5 +20,33 @@ public class Range {
         && latitude <= maxLatitude
         && minLongitude <= longitude
         && longitude <= maxLongitude;
+  }
+
+  static Optional<Range> makeRange(double minLat, double maxLat, double minLong, double maxLong) {
+    boolean isValid = isValid(minLat, maxLat, minLong, maxLong);
+
+    return isValid ? Optional.of(new Range(minLat, maxLat, minLong, maxLong)) : Optional.empty();
+  }
+
+  static boolean isValid(double minLat, double maxLat, double minLong, double maxLong) {
+    boolean valid =
+        minLat <= maxLat
+            && minLong <= maxLong
+            && Range.WORLD.contains(minLat, minLong)
+            && Range.WORLD.contains(maxLat, maxLong);
+
+    return valid;
+  }
+
+  @Override
+  public String toString() {
+    return "Min Latitude: "
+        + minLatitude
+        + " Max Latitude: "
+        + maxLatitude
+        + " Min Longitude: "
+        + minLongitude
+        + " Max Longitude: "
+        + maxLongitude;
   }
 }
