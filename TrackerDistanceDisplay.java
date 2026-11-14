@@ -7,7 +7,7 @@ import nz.sodium.Stream;
 import swidgets.SLabel;
 
 public class TrackerDistanceDisplay {
-  private static final int ROWS = 5;
+  private static final int ROWS = 6;
   private static final int COLUMNS = 2;
   private static final int GAP = 8;
   private static final int PADDING = 10;
@@ -28,6 +28,7 @@ public class TrackerDistanceDisplay {
     longitudeText = events.map(e -> String.valueOf(e.longitude)).hold(NO_DATA);
     altitudeText = events.map(e -> String.format("%.1f", e.altitude)).hold(NO_DATA);
 
+    panel.add(PanelHelper.labelled("Tracker Number:", new SLabel(trackerNumberText)));
     panel.add(PanelHelper.labelled("Lat:", new SLabel(latitudeText)));
     panel.add(PanelHelper.labelled("Long:", new SLabel(longitudeText)));
     panel.add(PanelHelper.labelled("Alt (m):", new SLabel(altitudeText)));
