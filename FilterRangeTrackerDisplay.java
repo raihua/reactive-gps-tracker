@@ -107,22 +107,30 @@ public class FilterRangeTrackerDisplay {
       Stream<TimedEvent> timedEvents =
           inRangeEvents.snapshot(timerSystem.time, (e, t) -> new TimedEvent(e, t));
 
+      // Distinguish between window update and tick
+      // Events add an entry and prune; ticks only prune
+      Stream<WindowUpdate> fromEvents =
+          timedEvents.map(te -> new WindowUpdate(te.time, Optional.of(te)));
+      Stream<WindowUpdate> fromTicks = ticks.map(t -> new WindowUpdate(t, Optional.empty()));
+
       // Calculate window
       Cell<List<TimedEvent>> timedWindow =
-          timedEvents.accum(
-              List.of(),
-              (te, oldList) -> {
-                List<TimedEvent> next = new ArrayList<>(oldList);
-                next.add(te);
+          fromEvents
+              .orElse(fromTicks)
+              .accum(
+                  List.of(),
+                  (u, oldList) -> {
+                    List<TimedEvent> next = new ArrayList<>(oldList);
+                    u.added.ifPresent(next::add);
 
-                long cutOff = te.time - WINDOW_MS;
+                    long cutOff = u.now - WINDOW_MS;
 
-                while (!next.isEmpty() && next.get(0).time < cutOff) {
-                  next.remove(0);
-                }
+                    while (!next.isEmpty() && next.get(0).time < cutOff) {
+                      next.remove(0);
+                    }
 
-                return List.copyOf(next);
-              });
+                    return List.copyOf(next);
+                  });
 
       // Calculate distance
       Cell<String> totalDistance =
