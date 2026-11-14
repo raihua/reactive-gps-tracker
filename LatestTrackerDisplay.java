@@ -1,8 +1,6 @@
 import java.awt.BorderLayout;
 import java.util.List;
 import java.util.Optional;
-import javax.swing.BorderFactory;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import nz.sodium.Cell;
 import nz.sodium.Stream;
@@ -28,15 +26,9 @@ public class LatestTrackerDisplay {
     Stream<GpsEvent> combinedEventStreams = Stream.orElse(streams);
     message = withTimeout(combinedEventStreams, timerSystem, DELAY_MS, IDLE_TEXT);
 
-    JPanel csvDisplay = new JPanel(new BorderLayout());
-    csvDisplay.add(new JLabel("CSV text: "), BorderLayout.WEST);
-    csvDisplay.add(new SLabel(message), BorderLayout.CENTER);
-    panel.add(csvDisplay, BorderLayout.CENTER);
-
-    panel.setBorder(
-        BorderFactory.createCompoundBorder(
-            BorderFactory.createTitledBorder("Latest Tracker Event"),
-            BorderFactory.createEmptyBorder(PADDING, PADDING, PADDING, PADDING)));
+    JPanel csvDisplay = PanelHelper.labelled("CSV text: ", new SLabel(message));
+    JPanel csvSection = PanelHelper.section("Latest Tracker Event", csvDisplay);
+    panel.add(csvSection);
   }
 
   /**
