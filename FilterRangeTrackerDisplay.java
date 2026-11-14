@@ -154,7 +154,7 @@ public class FilterRangeTrackerDisplay {
     return distMetres;
   }
 
-  static double totalDistance(List<TimedEvent> window) {
+  static int totalDistance(List<TimedEvent> window) {
     double distance = 0;
 
     for (int i = 1; i < window.size(); i++) {
@@ -164,7 +164,7 @@ public class FilterRangeTrackerDisplay {
       distance += distanceMetres(a, b);
     }
 
-    return distance;
+    return (int) Math.ceil(distance);
   }
 
   /**
