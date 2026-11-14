@@ -31,7 +31,8 @@ public class GpsGUI {
         frame.add(latestTrackerDisplay.getPanel(), BorderLayout.CENTER);
 
         // Part 2
-        FilterRangeTrackerDisplay filterDisplay = new FilterRangeTrackerDisplay(trackerEvents);
+        FilterRangeTrackerDisplay filterDisplay =
+            new FilterRangeTrackerDisplay(trackerEvents, timerSystem);
         frame.add(filterDisplay.getPanel(), BorderLayout.SOUTH);
       });
 

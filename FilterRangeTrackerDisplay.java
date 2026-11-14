@@ -125,9 +125,13 @@ public class FilterRangeTrackerDisplay {
               });
 
       // Calculate distance
+      Cell<String> totalDistance =
+          timedWindow.map(FilterRangeTrackerDisplay::totalDistance).map(String::valueOf);
 
-      // Show display
-      // show distance
+      // Show display with distance
+      TrackerDistanceDisplay trackerDisplay =
+          new TrackerDistanceDisplay(timedEvents, totalDistance);
+      panel.add(trackerDisplay.getPanel());
     }
   }
 
@@ -177,15 +181,5 @@ public class FilterRangeTrackerDisplay {
    */
   public JPanel getPanel() {
     return panel;
-  }
-
-  static class TimedEvent {
-    GpsEvent event;
-    Long time;
-
-    TimedEvent(GpsEvent event, Long time) {
-      this.event = event;
-      this.time = time;
-    }
   }
 }
