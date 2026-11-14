@@ -90,6 +90,7 @@ public class FilterRangeTrackerDisplay {
           return tick;
         });
 
+    JPanel trackerGrid = new JPanel(new GridLayout(0, 5, GAP, GAP));
     // Combine GpsEvent input streams
     for (Stream<GpsEvent> s : events) {
       // Convent events to altitude metres
@@ -139,8 +140,9 @@ public class FilterRangeTrackerDisplay {
       // Show display with distance
       TrackerDistanceDisplay trackerDisplay =
           new TrackerDistanceDisplay(timedEvents, totalDistance);
-      panel.add(trackerDisplay.getPanel());
+      trackerGrid.add(trackerDisplay.getPanel());
     }
+    panel.add(PanelHelper.section("Distance Travelled (last 5 min, in range)", trackerGrid));
   }
 
   static double distanceMetres(GpsEvent a, GpsEvent b) {
