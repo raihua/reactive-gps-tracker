@@ -1,5 +1,4 @@
 import java.awt.GridLayout;
-import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JPanel;
@@ -10,7 +9,7 @@ class TrackerTable {
   private static final int ROWS = 2;
   private static final int COLUMNS = 5;
   private static final String BORDER_TITLE = "All Trackers";
-  private List<Stream<SimpleGpsEvent>> trackers = new ArrayList<>();
+
   private final JPanel panel = new JPanel(new GridLayout(ROWS, COLUMNS));
 
   /**
@@ -25,7 +24,6 @@ class TrackerTable {
 
     for (Stream<GpsEvent> events : trackerEvents) {
       Stream<SimpleGpsEvent> simpleTrackerEvents = events.map(SimpleGpsEvent::from);
-      trackers.add(simpleTrackerEvents);
       panel.add(new TrackerDisplay(simpleTrackerEvents).getPanel());
     }
   }
