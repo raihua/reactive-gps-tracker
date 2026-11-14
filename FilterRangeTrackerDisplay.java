@@ -1,14 +1,16 @@
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import nz.sodium.Cell;
+import nz.sodium.CellLoop;
 import nz.sodium.Stream;
+import nz.sodium.Transaction;
 import nz.sodium.Unit;
-import nz.sodium.time.MillisecondsTimerSystem;
 import nz.sodium.time.TimerSystem;
 import swidgets.SButton;
 import swidgets.SLabel;
@@ -16,13 +18,13 @@ import swidgets.STextField;
 
 public class FilterRangeTrackerDisplay {
   private static final long WINDOW_MS = 300_000L; // 5 minutes
-  private static final int GAP = 8;
+  private static final long TICK_MS = 1000L; // 1 second
+  private static final int GAP = 10;
   private static final String NO_DATA = "";
 
   private final JPanel panel = new JPanel();
-  private final TimerSystem<Long> sys = new MillisecondsTimerSystem();
 
-  FilterRangeTrackerDisplay(List<Stream<GpsEvent>> events) {
+  FilterRangeTrackerDisplay(List<Stream<GpsEvent>> events, TimerSystem<Long> timerSystem) {
     // Sections are stacked top to bottom
     panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
 
@@ -76,16 +78,68 @@ public class FilterRangeTrackerDisplay {
     status.add(PanelHelper.labelled("Last attempt:", new SLabel(rangeStatus)));
     panel.add(PanelHelper.section("Range Status", status));
 
+    // Part 2
+    Stream<Long> ticks =
+        Transaction.run(() -> {
+          CellLoop<Optional<Long>> nextAlarm = new CellLoop<>();
+          Stream<Long> tick = timerSystem.at(nextAlarm);
+
+          nextAlarm.loop(
+              tick.map(t -> Optional.of(t + TICK_MS))
+                  .hold(Optional.of(timerSystem.time.sample() + TICK_MS)));
+          return tick;
+        });
+
     // Combine GpsEvent input streams
-    Stream<GpsEvent> combinedEvents = Stream.orElse(events);
+    for (Stream<GpsEvent> s : events) {
+      // Convent events to altitude metres
+      Stream<GpsEvent> convertedEvents =
+          s.map(e -> new GpsEvent(e.name, e.latitude, e.longitude, e.altitude * 0.3048));
 
-    Stream<GpsEvent> inRangeEvents =
-        Stream.filterOptional(
-            combinedEvents.snapshot(
-                range,
-                (e, r) -> r.contains(e.latitude, e.longitude) ? Optional.of(e) : Optional.empty()));
+      // Valid trackers based on range
+      Stream<GpsEvent> inRangeEvents =
+          Stream.filterOptional(
+              convertedEvents.snapshot(
+                  range,
+                  (e, r) ->
+                      r.contains(e.latitude, e.longitude) ? Optional.of(e) : Optional.empty()));
 
-    // TODO: sliding window, distance and trackers
+      Stream<TimedEvent> timedEvents =
+          inRangeEvents.snapshot(timerSystem.time, (e, t) -> new TimedEvent(e, t));
+
+      // Calculate window
+      Cell<List<TimedEvent>> timedWindow =
+          timedEvents.accum(
+              List.of(),
+              (te, oldList) -> {
+                List<TimedEvent> next = new ArrayList<>(oldList);
+                next.add(te);
+
+                long cutOff = te.time - WINDOW_MS;
+
+                while (!next.isEmpty() && next.get(0).time < cutOff) {
+                  next.remove(0);
+                }
+
+                return List.copyOf(next);
+              });
+
+      // Calculate distance
+
+      // Show display
+      // show distance
+    }
+  }
+
+  static double distanceMetres(GpsEvent a, GpsEvent b) {
+    Double dy = (b.latitude - a.latitude) * 111320;
+    Double meanLat = (a.latitude + b.latitude) / 2.0;
+    Double dx = (b.longitude - a.longitude) * 111320 * Math.cos(Math.toRadians(meanLat));
+    Double dz = b.altitude - a.altitude;
+
+    Double distMetres = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2) + Math.pow(dz, 2));
+
+    return distMetres;
   }
 
   /**
@@ -115,12 +169,10 @@ public class FilterRangeTrackerDisplay {
   static class TimedEvent {
     GpsEvent event;
     Long time;
-    boolean isEvent;
 
-    TimedEvent(GpsEvent event, Long time, boolean isEvent) {
+    TimedEvent(GpsEvent event, Long time) {
       this.event = event;
       this.time = time;
-      this.isEvent = isEvent;
     }
   }
 }

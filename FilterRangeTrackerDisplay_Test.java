@@ -51,4 +51,13 @@ public class FilterRangeTrackerDisplay_Test {
   public void parseTextInfinityIsEmpty() {
     assertTrue(FilterRangeTrackerDisplay.parseText("Infinity").isEmpty());
   }
+
+  @Test
+  public void distanceMetres_success() {
+    // Altitude in metres
+    GpsEvent a = new GpsEvent("Tracker1", -34.9285, 138.6007, 50);
+    GpsEvent b = new GpsEvent("Tracker2", -34.9275, 138.6017, 60);
+
+    assertEquals(144.30, FilterRangeTrackerDisplay.distanceMetres(a, b), 1e-1);
+  }
 }
