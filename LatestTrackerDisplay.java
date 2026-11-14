@@ -9,7 +9,6 @@ import swidgets.SLabel;
 
 /** Displays the latest GPS tracker event and clears it after a period of inactivity. */
 public class LatestTrackerDisplay {
-  private static final int PADDING = 10;
   private static final long DELAY_MS = 3000;
   private static final String IDLE_TEXT = "";
 
@@ -27,7 +26,8 @@ public class LatestTrackerDisplay {
     message = withTimeout(combinedEventStreams, timerSystem, DELAY_MS, IDLE_TEXT);
 
     JPanel csvDisplay = PanelHelper.labelled("CSV text: ", new SLabel(message));
-    JPanel csvSection = PanelHelper.section("Latest Tracker Event", csvDisplay);
+    JPanel csvSection =
+        PanelHelper.section("Latest Tracker Event (all, altitude in ft)", csvDisplay);
     panel.add(csvSection);
   }
 
