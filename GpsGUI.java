@@ -23,14 +23,16 @@ public class GpsGUI {
         GpsService gpsService = new GpsService();
         List<Stream<GpsEvent>> trackerEvents = List.of(gpsService.getEventStreams());
 
+        // Simplified Trackers Table
         TrackerTable trackerTable = new TrackerTable(trackerEvents);
         frame.add(trackerTable.getPanel(), BorderLayout.NORTH);
 
+        // Latest Tracker Section
         LatestTrackerDisplay latestTrackerDisplay =
             new LatestTrackerDisplay(trackerEvents, timerSystem);
         frame.add(latestTrackerDisplay.getPanel(), BorderLayout.CENTER);
 
-        // Part 2
+        // Filtered Trackers Section
         FilterRangeTrackerDisplay filterDisplay =
             new FilterRangeTrackerDisplay(trackerEvents, timerSystem);
         frame.add(filterDisplay.getPanel(), BorderLayout.SOUTH);
