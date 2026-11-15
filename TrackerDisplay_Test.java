@@ -1,5 +1,6 @@
 import static org.junit.Assert.assertEquals;
 
+import nz.sodium.Stream;
 import nz.sodium.StreamSink;
 import org.junit.Before;
 import org.junit.Test;
@@ -17,6 +18,11 @@ public class TrackerDisplay_Test {
   public void setUp() {
     events = new StreamSink<>();
     display = new TrackerDisplay(events);
+  }
+
+  @Test
+  public void init_doesntThrow() {
+    TrackerDisplay display = new TrackerDisplay(new Stream<SimpleGpsEvent>());
   }
 
   @Test

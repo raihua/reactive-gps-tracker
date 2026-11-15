@@ -6,7 +6,7 @@ import nz.sodium.Stream;
 import nz.sodium.StreamSink;
 import org.junit.Test;
 
-public class TrackerTableTest {
+public class TrackerTable_Test {
   private final GpsEvent event = new GpsEvent("Tracker1", 40.0136416, 116.34576, 154.2);
 
   /** Creates a list of {@code count} empty tracker streams. */

@@ -12,6 +12,11 @@ public class SimpleGpsEvent_Test {
   private final GpsEvent event = new GpsEvent("Tracker1", latitude, longitude, altitude);
 
   @Test
+  public void init_doesntThrow() {
+    SimpleGpsEvent event = new SimpleGpsEvent(trackerNumber, latitude, longitude);
+  }
+
+  @Test
   public void fromGpsEventToSimpleGpsEventWorks() {
     SimpleGpsEvent simpleEvent = SimpleGpsEvent.from(event);
 
