@@ -18,7 +18,7 @@ import swidgets.STextField;
 
 /** A display showing the filter range controls, its current setting and filtered trackers. */
 public class FilterRangeTrackerDisplay {
-  private static final long WINDOW_MS = 300_000L; // 5 minutes
+  private static final long WINDOW_MS = 10_000L; // 5 minutes
   private static final long TICK_MS = 1000L; // 1 second
   private static final double FEET_TO_METRES = 0.3048;
   private static final double METRES_PER_DEGREE = 111_320;
